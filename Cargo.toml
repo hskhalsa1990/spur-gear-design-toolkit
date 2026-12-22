@@ -1,0 +1,19 @@
+[package]
+name = "gear_core"
+version = "0.1.0"
+edition = "2021"
+autobins = false
+autotests = false
+
+[dependencies]
+
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "gear_core"
+path = "main.rs"
+
+[[test]]
+name = "parity"
+path = "parity.rs"

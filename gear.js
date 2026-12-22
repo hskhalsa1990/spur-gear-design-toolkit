@@ -1,0 +1,17 @@
+const {PI, cos, sin, tan, atan, sqrt, min} = Math;
+const [kw, rpm, z1, z2, m, face, helix = 0] = process.argv.slice(2).map(Number);
+const cb = cos(helix * PI / 180);
+const pt = atan(tan(20 * PI / 180) / cb);
+const mt = m / cb;
+const d1 = mt * z1;
+const d2 = mt * z2;
+const v = PI * d1 * rpm / 60000;
+const wt = kw * 1000 / v;
+const load = (3 + v) / 3 * wt;
+const y1 = PI * (0.154 - 0.912 / (z1 / (cb * cb * cb)));
+const y2 = PI * (0.154 - 0.912 / (z2 / (cb * cb * cb)));
+const bend = load / (face * m * min(y1, y2));
+const inv = 1 / (d1 / 2 * sin(pt)) + 1 / (d2 / 2 * sin(pt));
+const e = 2 * (1 - 0.3 * 0.3) / (206.0 * 1000);
+const hz = sqrt(load * inv / (PI * face * cos(pt) * e));
+console.log(`centre ${((d1 + d2) / 2).toFixed(2)} mm\nWt ${wt.toFixed(1)} N\nbending ${bend.toFixed(1)} MPa (SF ${(150 / bend).toFixed(2)})\ncontact ${hz.toFixed(1)} MPa (SF ${(550 / hz).toFixed(2)})`);
